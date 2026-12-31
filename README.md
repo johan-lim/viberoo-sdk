@@ -1,5 +1,9 @@
 # Viberoo SDK
 
+[![Viberoo Seeq hardware instrument product render](docs/images/seeq-angle.png)](https://viberoo.se/)
+
+Discover Viberoo at [viberoo.se](https://viberoo.se/).
+
 Build standalone instruments for Viberoo v1: six rotary encoders with
 switches, a NAV encoder, nine panel buttons, a 480 × 320 LCD, stereo audio,
 and USB and UART MIDI. The SDK handles the hardware; your application supplies
