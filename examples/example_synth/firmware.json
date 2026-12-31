@@ -1,0 +1,11 @@
+{
+  "id": "example-synth",
+  "name": "Example Synth",
+  "version": "0.1.0",
+  "author": "Viberoo",
+  "description": "Experimental standalone synth",
+  "sdkVersion": "0.1.0",
+  "hardwareCompatibility": ["viberoo-v1"],
+  "binary": "example_synth.bin",
+  "license": null
+}

@@ -1,0 +1,46 @@
+diff --git a/src/hid/usb_midi.cpp b/src/hid/usb_midi.cpp
+index 539d0ff5..75931302 100644
+--- a/src/hid/usb_midi.cpp
++++ b/src/hid/usb_midi.cpp
+@@ -321,13 +321,14 @@ void MidiUsbTransport::Impl::Parse()
+ {
+     if(parse_callback_)
+     {
+-        uint8_t bytes[kBufferSize];
+-        size_t  i = 0;
++        uint8_t bytes[4];
+         while(!rx_buffer_.isEmpty())
+         {
+-            bytes[i++] = rx_buffer_.Read();
++            size_t count = 0;
++            while(count < sizeof(bytes) && !rx_buffer_.isEmpty())
++                bytes[count++] = rx_buffer_.Read();
++            parse_callback_(bytes, count, parse_context_);
+         }
+-        parse_callback_(bytes, i, parse_context_);
+     }
+ }
+ 
+diff --git a/src/usbd/usbd_desc.c b/src/usbd/usbd_desc.c
+index 3a9941c2..eb9d7f54 100644
+--- a/src/usbd/usbd_desc.c
++++ b/src/usbd/usbd_desc.c
+@@ -66,15 +66,15 @@
+ // BOTH
+ #define USBD_VID 1155
+ #define USBD_LANGID_STRING 1033
+-#define USBD_MANUFACTURER_STRING "Electrosmith"
++#define USBD_MANUFACTURER_STRING "Viberoo"
+ // HS
+ #define USBD_PID_HS 22336 // replace with our PID when we have one.
+-#define USBD_PRODUCT_STRING_HS "Daisy Seed External"
++#define USBD_PRODUCT_STRING_HS "Viberoo Tracker"
+ #define USBD_CONFIGURATION_STRING_HS "CDC Config"
+ #define USBD_INTERFACE_STRING_HS "CDC Interface"
+ // FS
+ #define USBD_PID_FS 22336 // replace with our PID when we have one.
+-#define USBD_PRODUCT_STRING_FS "Daisy Seed Built In"
++#define USBD_PRODUCT_STRING_FS "Viberoo Tracker"
+ #define USBD_CONFIGURATION_STRING_FS "CDC Config"
+ #define USBD_INTERFACE_STRING_FS "CDC Interface"
+ 

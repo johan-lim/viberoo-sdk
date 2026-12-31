@@ -1,0 +1,11 @@
+{
+  "id": "blank-firmware",
+  "name": "Blank Firmware",
+  "version": "0.1.0",
+  "author": "Viberoo",
+  "description": "Minimal Viberoo SDK firmware starter",
+  "sdkVersion": "0.1.0",
+  "hardwareCompatibility": ["viberoo-v1"],
+  "binary": "build/blank_firmware.bin",
+  "license": null
+}
